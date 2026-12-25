@@ -39,7 +39,8 @@ HTML・CSS・JavaScript だけで作っており、ビルドツールは使い�
 │   ├── validate-shop-status.mjs     # 確認結果のファイルをコミットの前に検証する
 │   └── shop-status-limits.mjs       # 上の 2 つで共通の、URL の件数と長さの上限
 ├── .github/workflows/
-│   └── check-shop-urls.yml          # ショップの URL の確認を毎日実行する
+│   ├── check-shop-urls.yml          # ショップの URL の確認を毎日実行する
+│   └── check-xlsx-version.yml       # 毎週月曜 9:00(JST)予定。SheetJS の新しい版があれば Issue で知らせる
 └── package.json                     # 上のスクリプト用(サイトのビルドには使わない)
 ```
 
@@ -55,7 +56,7 @@ npx serve .
 
 `scripts/check-shop-urls.mjs` は、スプレッドシートからショップの URL をサイトと同じ方法(`js/sheet.js`)で取り出し、GET でアクセスして HTTP 4xx を返す URL を見つけます。結果は `data/shop-status.json` に書き、サイトはこのファイルを読んで、リンク切れのショップのリンクを表示しません。ブラウザからは CORS の制限で確認できないので、GitHub Actions で確認しています。
 
-`.github/workflows/check-shop-urls.yml` が毎日 3:00(JST)に実行し、結果が変わったら `main` にコミットします。すぐに確認したいときは、Actions タブで「Check shop URLs」を手動で実行するか、次のコマンドを実行します。
+`.github/workflows/check-shop-urls.yml` が毎日 3:00(JST)の予定で実行し、結果が変わったら `main` にコミットします。GitHub Actions の定期実行は、予定より数時間遅れることや、実行されないことがあります。すぐに確認したいときは、Actions タブで「Check shop URLs」を手動で実行するか、次のコマンドを実行します。
 
 ```sh
 npm install
